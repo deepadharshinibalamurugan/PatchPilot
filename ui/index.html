@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PatchPilot — Autonomous Bug-Surgical Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Top Frosted Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="mascot-badge" aria-hidden="true">
+          <!-- Cute Red Fox Pilot with Goggles & Wrench SVG -->
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ears -->
+            <path d="M14 24L10 8L26 16L14 24Z" fill="#EA580C"/>
+            <path d="M50 24L54 8L38 16L50 24Z" fill="#EA580C"/>
+            <path d="M15 21L13 12L22 17L15 21Z" fill="#FED7AA"/>
+            <path d="M49 21L51 12L42 17L49 21Z" fill="#FED7AA"/>
+            <!-- Head -->
+            <ellipse cx="32" cy="34" rx="20" ry="17" fill="#F97316"/>
+            <!-- White Cheeks & Muzzle -->
+            <path d="M12 34C12 43 21 50 32 50C43 50 52 43 52 34C46 37 40 36 32 34C24 36 18 37 12 34Z" fill="#FFF7ED"/>
+            <!-- Aviator Goggles -->
+            <rect x="15" y="21" width="14" height="10" rx="5" fill="#E0F2FE" stroke="#4F46E5" stroke-width="2.5"/>
+            <rect x="35" y="21" width="14" height="10" rx="5" fill="#E0F2FE" stroke="#4F46E5" stroke-width="2.5"/>
+            <path d="M29 26H35" stroke="#4F46E5" stroke-width="2.5"/>
+            <!-- Eyes & Nose -->
+            <circle cx="23" cy="37" r="2.2" fill="#1E293B"/>
+            <circle cx="41" cy="37" r="2.2" fill="#1E293B"/>
+            <ellipse cx="32" cy="42" rx="3" ry="2.2" fill="#1E293B"/>
+            <!-- Tiny Wrench in Paw -->
+            <path d="M47 47L56 38" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="56" cy="38" r="3.5" fill="#94A3B8"/>
+            <circle cx="47" cy="47" r="4" fill="#F97316"/>
+          </svg>
+        </span>
+        <span class="brand-name">PatchPilot</span>
+        <span class="brand-tag">AST + Sandbox</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#workflow">Workflow</a>
+        <a href="#advantages">Why PatchPilot</a>
+        <a href="#testing-lab">Testing Lab</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="api-health-pill" class="health-pill checking">Checking API...</span>
+        <button id="nav-enter-lab" class="btn btn-primary btn-sm">Enter Testing Lab</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Landing Hero Section -->
+  <main id="top">
+    <section class="hero-stage">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="orb orb-lavender"></div>
+        <div class="orb orb-sky"></div>
+        <div class="orb orb-peach"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Left Frosted Value Card -->
+        <div class="hero-card glass-panel">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            Local-First Self-Healing Code Engine
+          </div>
+          <h1>Your Team’s Autonomous Bug-Surgical Engineer</h1>
+          <p class="hero-subtitle">
+            PatchPilot catches failing <code>pytest</code> suites, isolates exact target functions using Python AST, verifies fixes inside an isolated sandbox, and waits for your approval before touching a single repo file.
+          </p>
+
+          <div class="hero-cta-row">
+            <button id="hero-quick-launch" class="btn btn-primary btn-lg">
+              Launch Audit on <code>demo_repo</code>
+            </button>
+            <a href="#testing-lab" class="btn btn-secondary btn-lg">
+              Open Testing Lab &rarr;
+            </a>
+          </div>
+          <p class="hero-hint">
+            Or <button id="hero-dry-run" class="link-btn">run a zero-mutation Dry Run plan &rarr;</button>
+          </p>
+        </div>
+
+        <!-- Right Interactive 4-Step Architecture Canvas -->
+        <div id="workflow" class="architecture-panel glass-panel">
+          <div class="arch-header">
+            <span class="arch-title">Closed-Loop Verification Pipeline</span>
+            <span class="arch-badge">Zero Blind Commits</span>
+          </div>
+
+          <div class="pipeline-steps">
+            <div class="step-card">
+              <div class="step-num">01</div>
+              <div>
+                <h3>Detect Failures</h3>
+                <p>Runs <code>pytest</code> baseline and parses exact failing test node IDs &amp; tracebacks.</p>
+              </div>
+            </div>
+
+            <div class="step-connector"></div>
+
+            <div class="step-card">
+              <div class="step-num">02</div>
+              <div>
+                <h3>AST Isolate</h3>
+                <p>Extracts only the failing function lines instead of dumping full source files.</p>
+              </div>
+            </div>
+
+            <div class="step-connector"></div>
+
+            <div class="step-card">
+              <div class="step-num">03</div>
+              <div>
+                <h3>Sandboxed Fix</h3>
+                <p>Iterates with Gemini inside an isolated copy with automatic rollback on regression.</p>
+              </div>
+            </div>
+
+            <div class="step-connector"></div>
+
+            <div class="step-card">
+              <div class="step-num">04</div>
+              <div>
+                <h3>Verify &amp; Promote</h3>
+                <p>Proves full-suite <code>exit 0</code> and blast-radius bounds before human approval.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating 3-Metric Trust Strip -->
+      <div class="container">
+        <div class="trust-strip glass-panel">
+          <div class="trust-item">
+            <span class="trust-label">AST Context Saved</span>
+            <strong id="hero-context-stat" class="trust-value">Up to 93%</strong>
+            <span class="trust-sub">Function-level surgical extraction</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <span class="trust-label">Blast Radius Guard</span>
+            <strong id="hero-blast-stat" class="trust-value">Target-Scoped</strong>
+            <span class="trust-sub">Blocks unexpected file edits</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <span class="trust-label">Regression Proof</span>
+            <strong id="hero-regression-stat" class="trust-value">Full Pytest Suite</strong>
+            <span class="trust-sub">Gated promotion on exit code 0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How Others Use PatchPilot Section -->
+    <section id="how-to-use" class="usage-section">
+      <div class="container">
+        <div class="usage-header">
+          <span class="section-kicker">Works With Any Python + Pytest Codebase</span>
+          <h2>Three Ways Teams Use PatchPilot</h2>
+          <p class="muted"><code>demo_repo</code> is our built-in sample project—point PatchPilot at any local folder, GitHub URL, or CI pipeline.</p>
+        </div>
+
+        <div class="usage-grid">
+          <div class="card usage-card">
+            <span class="chip">01 · Local Workspace</span>
+            <h3>Audit Any Local Project Folder</h3>
+            <p>Paste a full local path like <code>C:\Projects\my-api</code> or <code>/Users/dev/service</code> into the Testing Lab to isolate failing functions and promote verified fixes.</p>
+            <button type="button" class="link-btn preset-btn" data-repo="demo_repo">Try with demo_repo &rarr;</button>
+          </div>
+
+          <div class="card usage-card">
+            <span class="chip">02 · GitHub Repository URL</span>
+            <h3>Inspect Public GitHub Repos</h3>
+            <p>Paste any <code>https://github.com/owner/repo</code> link. PatchPilot shallow-clones it into an isolated sandbox and generates a verified diff without modifying upstream.</p>
+            <button type="button" class="link-btn preset-btn" data-repo="https://github.com/psf/requests.git">Fill GitHub URL format &rarr;</button>
+          </div>
+
+          <div class="card usage-card">
+            <span class="chip">03 · CLI &amp; CI/CD Automation</span>
+            <h3>Run Headless in GitHub Actions</h3>
+            <p>Trigger <code>python -m core.orchestrator . --json</code> when CI tests fail to output structured root-cause diagnostics, blast-radius checks, and verified unified diffs.</p>
+            <code class="cli-snippet">python -m core.orchestrator . --dry-run</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testing Lab Stage -->
+    <section id="testing-lab" class="lab-section">
+      <div class="container">
+        <div class="lab-header">
+          <div>
+            <span class="section-kicker">Interactive Testing Area</span>
+            <h2>PatchPilot Testing Lab</h2>
+          </div>
+          <span id="run-status-badge" class="status-pill idle">IDLE</span>
+        </div>
+
+        <!-- Control Bar -->
+        <div class="control-bar card">
+          <div class="field">
+            <label for="repo-input">Target Repository</label>
+            <input id="repo-input" type="text" value="demo_repo" placeholder="e.g., demo_repo" />
+          </div>
+
+          <div class="field field-sm">
+            <label for="retries-input">Max Retries</label>
+            <select id="retries-input">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+
+          <div class="field field-toggle">
+            <label class="toggle-label">
+              <input id="dry-run-toggle" type="checkbox" />
+              <span>Dry Run (Plan Only)</span>
+            </label>
+          </div>
+
+          <div class="control-buttons">
+            <button id="run-audit-btn" class="btn btn-primary">Run Audit</button>
+            <button id="refresh-runs-btn" class="btn btn-secondary">Refresh History</button>
+          </div>
+        </div>
+
+        <!-- Live Telemetry Summary Cards -->
+        <div class="metrics-row">
+          <div class="metric-card card">
+            <span class="metric-title">AST Context Efficiency</span>
+            <div id="metric-context" class="metric-main">—</div>
+            <div id="metric-context-sub" class="metric-foot">Awaiting audit run</div>
+          </div>
+          <div class="metric-card card">
+            <span class="metric-title">Blast Radius Guard</span>
+            <div id="metric-blast" class="metric-main">—</div>
+            <div id="metric-blast-sub" class="metric-foot">Scope verification pending</div>
+          </div>
+          <div class="metric-card card">
+            <span class="metric-title">Regression Verification</span>
+            <div id="metric-regression" class="metric-main">—</div>
+            <div id="metric-regression-sub" class="metric-foot">Full pytest suite check</div>
+          </div>
+        </div>
+
+        <!-- Main 3-Column Lab Workspace -->
+        <div class="lab-grid">
+          <!-- Column 1: Execution & Targets -->
+          <div class="card panel">
+            <div class="panel-head">
+              <h3>Execution &amp; Targets</h3>
+              <span id="baseline-count" class="chip">0 failing</span>
+            </div>
+            <div id="live-logs" class="log-box">Ready. Click "Run Audit" to start self-healing verification.</div>
+            <div id="targets-list" class="targets-list"></div>
+          </div>
+
+          <!-- Column 2: Diff Viewer & Gated Approval -->
+          <div class="card panel">
+            <div class="panel-head">
+              <h3>Verified Diff &amp; Approval</h3>
+              <span id="scope-pill" class="chip">Sandbox Isolated</span>
+            </div>
+            <pre id="diff-viewer" class="diff-box">No patch diff generated yet.</pre>
+            <div class="approval-bar">
+              <button id="apply-patch-btn" class="btn btn-success" disabled>
+                Apply Verified Patch
+              </button>
+              <span id="approval-hint" class="approval-hint">
+                Enabled automatically after full-suite verification passes.
+              </span>
+            </div>
+          </div>
+
+          <!-- Column 3: Recent Telemetry Runs -->
+          <div class="card panel">
+            <div class="panel-head">
+              <h3>Recent Runs</h3>
+              <span class="chip">JSONL</span>
+            </div>
+            <div id="recent-runs-list" class="runs-list">
+              <p class="muted">Loading recent runs...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
